@@ -7,20 +7,13 @@
 
 @theme inline {
     --font-heading: var(--font-sans);
+    --color-stratum-1: var(--stratum-1);
+    --color-stratum-2: var(--stratum-2);
+    --color-stratum-3: var(--stratum-3);
+    --color-stratum-4: var(--stratum-4);
+    --color-stratum-5: var(--stratum-5);
+    --color-stratum-other: var(--stratum-other);
     --font-sans: 'Geologica Variable', ui-sans-serif, system-ui, sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -48,73 +41,79 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * Strata palette. Names come from rock and minerals; the shadcn variables are
+ * mapped onto them so every component takes the identity without restyling.
+ * Contrast ratios are listed in docs/SPECIFICATION.md (section 6).
+ */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --limestone: #eef0ea;
+    --paper: #fbfcf9;
+    --basalt: #17211f;
+    --shale: #4a5753;
+    --malachite: #0b6650;
+    --cinnabar: #a8281e;
+    --rule: #d3d8cf;
+
+    --background: var(--limestone);
+    --foreground: var(--basalt);
+    --card: var(--paper);
+    --card-foreground: var(--basalt);
+    --popover: var(--paper);
+    --popover-foreground: var(--basalt);
+    --primary: var(--malachite);
+    --primary-foreground: #f4fbf7;
+    --secondary: #e2e6de;
+    --secondary-foreground: var(--basalt);
+    --muted: #e2e6de;
+    --muted-foreground: var(--shale);
+    --accent: #dfe9e3;
+    --accent-foreground: var(--basalt);
+    --destructive: var(--cinnabar);
+    --border: var(--rule);
+    --input: #8a958f;
+    --ring: var(--malachite);
+    --radius: 0.5rem;
+
+    /* Core sample layers: colour plus a pattern, so no layer relies on hue alone. */
+    --stratum-1: #0b6650;
+    --stratum-2: #d9a62e;
+    --stratum-3: #3a55a0;
+    --stratum-4: #a6473a;
+    --stratum-5: #7f9160;
+    --stratum-other: #b8bdb2;
+    --stratum-texture: rgb(255 255 255 / 0.28);
+    --core-casing: var(--basalt);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #101716;
+    --foreground: #e3e9e4;
+    --card: #17201e;
+    --card-foreground: #e3e9e4;
+    --popover: #17201e;
+    --popover-foreground: #e3e9e4;
+    --primary: #5fc9a6;
+    --primary-foreground: #08231b;
+    --secondary: #22302c;
+    --secondary-foreground: #e3e9e4;
+    --muted: #22302c;
+    --muted-foreground: #9daba5;
+    --accent: #1f3a31;
+    --accent-foreground: #e3e9e4;
+    --destructive: #ff8a7a;
+    --border: #2a3532;
+    --input: #66736e;
+    --ring: #5fc9a6;
+
+    --stratum-1: #2f9a7c;
+    --stratum-2: #d9a62e;
+    --stratum-3: #6f8bd6;
+    --stratum-4: #c86a5a;
+    --stratum-5: #9aae79;
+    --stratum-other: #8c938a;
+    --stratum-texture: rgb(0 0 0 / 0.22);
+    --core-casing: #9daba5;
 }
 
 @layer base {
@@ -130,4 +129,80 @@
   html {
     @apply font-sans;
     }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Display voice: Geologica at its sharpest. The sharpness axis turns the
+   rounded corners of the letters into cut facets, like a split stone. */
+@utility type-display {
+  font-weight: 760;
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: -0.032em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+@utility type-heading {
+  font-weight: 650;
+  font-variation-settings: "SHRP" 60;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Each language layer: a fill and a texture drawn with gradients (no image request). */
+.stratum { background-color: var(--stratum-color); }
+.stratum-1 { --stratum-color: var(--stratum-1); background-image: repeating-linear-gradient(0deg, var(--stratum-texture) 0 1px, transparent 1px 6px); }
+.stratum-2 { --stratum-color: var(--stratum-2); background-image: radial-gradient(var(--stratum-texture) 1.2px, transparent 1.4px); background-size: 7px 7px; }
+.stratum-3 { --stratum-color: var(--stratum-3); background-image: repeating-linear-gradient(45deg, var(--stratum-texture) 0 1.5px, transparent 1.5px 7px); }
+.stratum-4 { --stratum-color: var(--stratum-4); background-image: repeating-linear-gradient(45deg, var(--stratum-texture) 0 1px, transparent 1px 6px), repeating-linear-gradient(-45deg, var(--stratum-texture) 0 1px, transparent 1px 6px); }
+.stratum-5 { --stratum-color: var(--stratum-5); background-image: repeating-linear-gradient(90deg, var(--stratum-texture) 0 1px, transparent 1px 5px); }
+.stratum-other { --stratum-color: var(--stratum-other); background-image: radial-gradient(var(--stratum-texture) 0.8px, transparent 1px); background-size: 4px 4px; }
+
+/* The casing reads as a cylinder seen from the side: elliptical ends, a hard outline. */
+.core-casing {
+  border: 2px solid var(--core-casing);
+  border-radius: 50% / 18px;
+  overflow: hidden;
+}
+.core-casing > .core-layer { border-radius: 2px; }
+.core-casing > .core-layer:first-child { border-radius: 50% 50% 2px 2px / 15px 15px 2px 2px; }
+.core-casing > .core-layer:last-child { border-radius: 2px 2px 50% 50% / 2px 2px 15px 15px; }
+
+/* Lying on its side (phones): the ends move left and right. */
+.core-casing.core-casing-horizontal { border-radius: 14px / 50%; }
+.core-casing-horizontal > .core-layer:first-child { border-radius: 2px 11px 11px 2px / 2px 50% 50% 2px; }
+.core-casing-horizontal > .core-layer:last-child { border-radius: 11px 2px 2px 11px / 50% 2px 2px 50%; }
+.core-casing-horizontal > .core-layer { animation-name: stratum-settle-x; }
+@keyframes stratum-settle-x {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The core sample settles in once, layer by layer, when a profile loads. */
+@keyframes stratum-settle {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.core-layer {
+  animation: stratum-settle 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--layer-index, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
