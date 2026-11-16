@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { GitHubApiError, type GitHubErrorCode } from '@/lib/github/errors'
 import { describeError } from './error-copy'
 
@@ -25,4 +25,9 @@ describe('describeError', () => {
       expect(copy.body.length).toBeGreaterThan(10)
     },
   )
+
+  it('should say the visitor is offline when the browser reports no connection', () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    expect(describeError(new GitHubApiError('NETWORK', ''), 'octo').title).toBe('You are offline.')
+  })
 })

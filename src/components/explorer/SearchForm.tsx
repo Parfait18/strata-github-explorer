@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { describeUsernameProblem, normalizeUsername, USERNAME_MAX_LENGTH } from '@/lib/github/username'
@@ -11,7 +11,8 @@ interface SearchFormProps {
   onSearch: (username: string) => void
   isBusy: boolean
   size?: 'hero' | 'compact'
-  inputRef?: React.Ref<HTMLInputElement>
+  /** Lets the parent focus the field (e.g. "Edit the username" after a 404). */
+  inputRef?: RefObject<HTMLInputElement | null>
 }
 
 /**
@@ -21,7 +22,8 @@ interface SearchFormProps {
 export function SearchForm({ initialValue, onSearch, isBusy, size = 'compact', inputRef }: SearchFormProps) {
   const [value, setValue] = useState(initialValue)
   const [problem, setProblem] = useState<string | null>(null)
-  const fallbackRef = useRef<HTMLInputElement>(null)
+  const ownRef = useRef<HTMLInputElement>(null)
+  const fieldRef = inputRef ?? ownRef
   const id = useId()
   const errorId = `${id}-error`
   const isHero = size === 'hero'
@@ -32,7 +34,7 @@ export function SearchForm({ initialValue, onSearch, isBusy, size = 'compact', i
     const nextProblem = describeUsernameProblem(username)
     setProblem(nextProblem)
     if (nextProblem) {
-      fallbackRef.current?.focus()
+      fieldRef.current?.focus()
       return
     }
     setValue(username)
@@ -57,11 +59,7 @@ export function SearchForm({ initialValue, onSearch, isBusy, size = 'compact', i
           </span>
           <Input
             id={id}
-            ref={(node) => {
-              fallbackRef.current = node
-              if (typeof inputRef === 'function') inputRef(node)
-              else if (inputRef) inputRef.current = node
-            }}
+            ref={fieldRef}
             name="username"
             value={value}
             onChange={(event) => {
