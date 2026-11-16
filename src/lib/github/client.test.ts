@@ -19,7 +19,7 @@ async function captureError(promise: Promise<unknown>): Promise<GitHubApiError> 
 }
 
 describe('createGitHubClient', () => {
-  it('should call the users endpoint with the versioned JSON media type', async () => {
+  it('should call the users endpoint with only the safelisted Accept header (no token, no preflight)', async () => {
     const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(user))
     const profile = await createGitHubClient({ fetchFn }).getProfile('octo')
 
@@ -27,7 +27,7 @@ describe('createGitHubClient', () => {
     const [url, init] = fetchFn.mock.calls[0]
     expect(url).toBe('https://api.github.com/users/octo')
     expect(new Headers(init?.headers).get('accept')).toBe('application/vnd.github+json')
-    expect(new Headers(init?.headers).has('authorization')).toBe(false)
+    expect([...new Headers(init?.headers).keys()]).toEqual(['accept'])
   })
 
   it('should reject an invalid username before any request', async () => {

@@ -80,7 +80,9 @@ export function createGitHubClient(options: GitHubClientOptions = {}): GitHubCli
 
     try {
       const response = await fetchFn(`${GITHUB_API_ORIGIN}${path}`, {
-        headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+        // Accept is a CORS-safelisted header: the call stays a "simple" request with no
+        // preflight. A custom header such as X-GitHub-Api-Version would double the round trips.
+        headers: { Accept: 'application/vnd.github+json' },
         signal: controller.signal,
       })
       const rateLimit = readRateLimit(response.headers)

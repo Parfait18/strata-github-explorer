@@ -22,8 +22,10 @@ export function ExplorerError({ error, username, onRetry, onEdit }: ExplorerErro
   }, [error])
 
   return (
-    <Alert variant="destructive" className="max-w-2xl gap-1.5 rounded-xl px-5 py-5 has-[>svg]:gap-x-3">
-      <CircleAlert aria-hidden="true" className="size-5!" />
+    // Default variant on purpose: only the icon and the edge carry the alarm colour,
+    // so the explanation stays at full reading contrast.
+    <Alert className="max-w-2xl gap-1.5 rounded-xl border-l-4 border-l-destructive px-5 py-5 has-[>svg]:gap-x-3">
+      <CircleAlert aria-hidden="true" className="size-5! text-destructive!" />
       <AlertTitle className="type-heading text-lg text-foreground">{copy.title}</AlertTitle>
       <AlertDescription className="text-base text-muted-foreground">
         <p>{copy.body}</p>

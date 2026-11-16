@@ -2,7 +2,7 @@ import { Search } from 'lucide-react'
 import { useId } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Switch } from '@/components/ui/switch'
 import {
   ALL_LANGUAGES,
@@ -11,6 +11,10 @@ import {
   type RepositoryFilters,
   type RepositorySort,
 } from '@/lib/repo-filters'
+
+/** NativeSelect styles its wrapper; these reach the <select> to match the 40px field height. */
+const SELECT_CLASSES =
+  'w-full lg:w-48 [&>select]:h-10 [&>select]:bg-card [&>select]:text-sm dark:[&>select]:bg-card'
 
 interface RepositoryToolbarProps {
   filters: RepositoryFilters
@@ -42,42 +46,45 @@ export function RepositoryToolbar({ filters, onChange, languages, hasUnclassifie
         />
       </div>
 
-      <div className="flex flex-col gap-1">
-        <Label id={`${id}-language-label`} className="sr-only">
+      {/* Native selects (shadcn NativeSelect): the Radix Select injects a <style> element
+          for its scroll lock, which the strict style-src CSP blocks. Native menus are also
+          the most usable option on phones. */}
+      <div>
+        <Label htmlFor={`${id}-language`} className="sr-only">
           Language
         </Label>
-        <Select value={filters.language} onValueChange={(language) => update({ language })}>
-          <SelectTrigger aria-labelledby={`${id}-language-label`} className="h-10! w-full bg-card lg:w-44 dark:bg-card">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            <SelectItem value={ALL_LANGUAGES}>All languages</SelectItem>
-            {languages.map((language) => (
-              <SelectItem key={language} value={language}>
-                {language}
-              </SelectItem>
-            ))}
-            {hasUnclassified && <SelectItem value={NO_LANGUAGE}>No language</SelectItem>}
-          </SelectContent>
-        </Select>
+        <NativeSelect
+          id={`${id}-language`}
+          value={filters.language}
+          onChange={(event) => update({ language: event.target.value })}
+          className={SELECT_CLASSES}
+        >
+          <NativeSelectOption value={ALL_LANGUAGES}>All languages</NativeSelectOption>
+          {languages.map((language) => (
+            <NativeSelectOption key={language} value={language}>
+              {language}
+            </NativeSelectOption>
+          ))}
+          {hasUnclassified && <NativeSelectOption value={NO_LANGUAGE}>No language</NativeSelectOption>}
+        </NativeSelect>
       </div>
 
-      <div className="flex flex-col gap-1">
-        <Label id={`${id}-sort-label`} className="sr-only">
+      <div>
+        <Label htmlFor={`${id}-sort`} className="sr-only">
           Sort by
         </Label>
-        <Select value={filters.sort} onValueChange={(sort) => update({ sort: sort as RepositorySort })}>
-          <SelectTrigger aria-labelledby={`${id}-sort-label`} className="h-10! w-full bg-card lg:w-48 dark:bg-card">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            {(Object.keys(SORT_LABELS) as RepositorySort[]).map((sort) => (
-              <SelectItem key={sort} value={sort}>
-                {SORT_LABELS[sort]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <NativeSelect
+          id={`${id}-sort`}
+          value={filters.sort}
+          onChange={(event) => update({ sort: event.target.value as RepositorySort })}
+          className={SELECT_CLASSES}
+        >
+          {(Object.keys(SORT_LABELS) as RepositorySort[]).map((sort) => (
+            <NativeSelectOption key={sort} value={sort}>
+              {SORT_LABELS[sort]}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
       </div>
 
       <div className="flex items-center gap-2.5 sm:col-span-2 lg:col-span-3">

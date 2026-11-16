@@ -73,9 +73,19 @@ export function RepositorySection({
           {visible.length === 0 ? (
             <EmptyNotice title="No repository matches these filters.">
               {describeEmptyCause(filters, forkCount === repositories.length)}{' '}
-              <Button variant="link" className="h-auto p-0 align-baseline" onClick={() => setFilters(DEFAULT_FILTERS)}>
-                Reset filters
-              </Button>
+              {!filters.includeForks && forkCount === repositories.length ? (
+                <Button
+                  variant="link"
+                  className="h-auto p-0 align-baseline"
+                  onClick={() => setFilters({ ...DEFAULT_FILTERS, includeForks: true })}
+                >
+                  Show forks
+                </Button>
+              ) : (
+                <Button variant="link" className="h-auto p-0 align-baseline" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                  Reset filters
+                </Button>
+              )}
             </EmptyNotice>
           ) : (
             <ul className="divide-y overflow-hidden rounded-xl border bg-card">
@@ -121,7 +131,7 @@ function summarize(visibleCount: number, loadedCount: number, publicCount: numbe
 
 function describeEmptyCause(filters: RepositoryFilters, everythingIsAFork: boolean): string {
   if (!filters.includeForks && everythingIsAFork) return 'Every repository loaded is a fork, and forks are hidden.'
-  if (filters.query.trim()) return `Nothing loaded mentions "${filters.query.trim()}".`
+  if (filters.query.trim()) return `Nothing loaded mentions “${filters.query.trim()}”.`
   return 'Try another language, or show forks.'
 }
 

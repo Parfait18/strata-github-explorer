@@ -27,32 +27,42 @@ export function CoreSample({ repositories, isPartial }: CoreSampleProps) {
         <h3 id="core-heading" className="type-heading text-lg">
           Languages
         </h3>
+        {classifiedCount > 0 && (
         <p className="mt-1 text-sm text-muted-foreground">
           Primary language of {pluralize(classifiedCount, 'own repository', 'own repositories')}
           {isPartial ? ' loaded so far' : ''}, forks excluded.
         </p>
+        )}
       </div>
 
       {layers.length === 0 ? (
-        <p className="text-sm">No language detected in the repositories loaded.</p>
+        <p className="text-sm">
+          {ownRepositories.length === 0
+            ? 'Every repository loaded is a fork, so there is no language of their own to show yet.'
+            : 'GitHub detected no language in these repositories.'}
+        </p>
       ) : (
-        <div className="flex gap-5">
-          <div
-            aria-hidden="true"
-            className="core-casing flex h-64 w-14 shrink-0 flex-col gap-[3px] bg-card p-[3px]"
-          >
+        // The column and the legend share one flex distribution (same grow, same minimum,
+        // same gaps), so every label sits level with its own layer, like a core log.
+        <div className="flex h-72 gap-3">
+          <div aria-hidden="true" className="core-casing flex w-14 shrink-0 flex-col gap-[3px] bg-card p-[3px]">
             {layers.map((layer, index) => (
               <div
                 key={layer.language}
-                className={cn('stratum core-layer min-h-1.5', layerClass(layer, index))}
-                style={{ flexGrow: layer.percent, '--layer-index': layers.length - index } as CSSProperties}
+                className={cn('stratum core-layer min-h-5', layerClass(layer, index))}
+                style={{ flexGrow: layer.percent, flexBasis: 0, '--layer-index': layers.length - index } as CSSProperties}
               />
             ))}
           </div>
-          <ol className="flex min-w-0 flex-1 flex-col justify-center gap-3 text-sm">
+          <ol className="flex min-w-0 flex-1 flex-col gap-[3px] py-[5px] text-sm">
             {layers.map((layer, index) => (
-              <li key={layer.language} className="flex items-center gap-2.5">
-                <span aria-hidden="true" className={cn('stratum size-4 shrink-0 rounded-sm', layerClass(layer, index))} />
+              <li
+                key={layer.language}
+                className="flex min-h-5 items-center gap-2"
+                style={{ flexGrow: layer.percent, flexBasis: 0 }}
+              >
+                <span aria-hidden="true" className="h-px w-4 shrink-0 bg-foreground/40" />
+                <span aria-hidden="true" className={cn('stratum size-3 shrink-0 rounded-[3px]', layerClass(layer, index))} />
                 <span className="min-w-0 flex-1 truncate font-medium" title={layer.language}>
                   {layer.language}
                 </span>

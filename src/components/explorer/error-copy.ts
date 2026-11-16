@@ -16,13 +16,13 @@ export function describeError(error: GitHubApiError, username: string, now: Date
   switch (error.code) {
     case 'NOT_FOUND':
       return {
-        title: `No GitHub account is named "${username}".`,
+        title: `No GitHub account is named “${username}”.`,
         body: 'Check the spelling. Case does not matter, but every hyphen does. The account may also have been renamed or deleted.',
         action: 'edit',
       }
     case 'INVALID_USERNAME':
       return {
-        title: `"${username}" cannot be a GitHub username.`,
+        title: `“${username}” cannot be a GitHub username.`,
         body: 'Usernames use letters, digits and single hyphens, up to 39 characters.',
         action: 'edit',
       }
