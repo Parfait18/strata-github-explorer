@@ -1,8 +1,7 @@
 # Strata: a GitHub profile explorer
 
 Look up any GitHub user and read their public work layer by layer: profile, repositories and the
-languages they are written in. Built for the **Synent Technologies web development internship,
-Task 6: API Integration Project**.
+languages they are written in.
 
 > Strata is an independent project. It reads public data from the GitHub REST API and is not
 > affiliated with GitHub.

@@ -1,5 +1,5 @@
 {
-  "name": "synent-task6-githubexplorer-parfait",
+  "name": "strata-github-explorer",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -38,7 +38,7 @@
     "vite": "^8.3.6",
     "vitest": "^5.1.0"
   },
-  "description": "Strata, a GitHub profile explorer built on the public GitHub REST API. Synent Technologies internship, Task 6.",
+  "description": "Strata, a GitHub profile explorer built on the public GitHub REST API.",
   "author": "Parfait Ahouanto",
   "license": "MIT",
   "engines": {

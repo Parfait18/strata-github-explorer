@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Project | Synent Technologies web development internship, Task 6 (API Integration Project) |
+| Project | Strata, GitHub profile explorer (personal project) |
 | Author | Parfait Ahouanto |
 | Version | 1.0.0 |
 | Status | Delivered |
